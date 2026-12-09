@@ -7,3 +7,5 @@ video/*.webm
 video/*.mp3
 video/*.wav
 video/frames/
+video/gallery/
+video/*.png
