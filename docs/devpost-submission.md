@@ -97,19 +97,21 @@ We built **Decision Drift Radar** to bring project decisions directly to the poi
 
 ## 5. 3.5-Minute Demo Video Script (Under 5-Minute Limit)
 
+> **Film on your Rovo-enabled Production demo site:** `https://one-atlas-ykyu.atlassian.net/jira/software/projects/DEMO` (`DEMO-1` and the 3 sample decisions are already set up in **Production** with **Ask Rovo** enabled—create one aligned ticket `DEMO-2` titled `Add idempotency key header to webhook delivery worker` with label `webhooks` right before recording).
+
 - **0:00 – 0:35 | Problem & Audience:**
-  - Show your Jira board (`KAN`). Explain how important team decisions (*"No public GraphQL in v1"*, *"Keep billing in Postgres"*) get buried in old docs while new tickets quietly drift—causing rework. Introduce **Decision Drift Radar** for Jira software teams.
+  - Show your `Decision Drift Demo` (`DEMO`) Jira board on `https://one-atlas-ykyu.atlassian.net`. Explain how important team decisions (*"No public GraphQL in v1"*, *"Keep billing in Postgres"*) get buried in old docs while new tickets quietly drift—causing rework. Introduce **Decision Drift Radar** for Jira software teams.
 - **0:35 – 1:15 | Decision Log & Project Drift Radar:**
-  - Open **Decision Drift Radar** in the `KAN` project navigation.
+  - Open **Decision Drift Radar** in the `DEMO` project navigation.
   - Show the **Decision Log** tab (the 3 recorded architecture decisions, inline editing, status controls, and **Load sample decisions** onboarding).
   - Switch to the **Drift Radar** tab showing active project issues ranked by conflict risk.
-- **1:15 – 2:10 | In-Issue Conflict Detection & Human Review (`KAN-4`):**
-  - Click into `KAN-4` (*"Implement public GraphQL endpoint for v1"*).
+- **1:15 – 2:10 | In-Issue Conflict Detection & Human Review (`DEMO-1`):**
+  - Click into `DEMO-1` (*"Implement public GraphQL endpoint for v1"*).
   - Highlight the **Possible conflict** lozenge and the **Evidence** box (shared label `api`, shared terms, and opposing `"exclude"` vs `"implement"` signal).
   - Emphasize the guardrail: the app presents evidence, not an automated verdict. Add a short review note and click **Confirm conflict** (or show how **Dismiss** clears false positives).
-- **2:10 – 2:45 | Restraint on Aligned Work (`KAN-5`):**
-  - Open `KAN-5` (*"Add idempotency key header to webhook delivery worker"*).
+- **2:10 – 2:45 | Restraint on Aligned Work (`DEMO-2`):**
+  - Open `DEMO-2` (*"Add idempotency key header to webhook delivery worker"*, label `webhooks`).
   - Show that Decision Drift Radar surfaces the webhook decision as **Relevant decision** context *without* raising a false conflict alarm.
 - **2:45 – 3:25 | Rovo Agent Integration & Wrap-Up:**
-  - Open Rovo Chat and invoke **Decision Drift Radar Agent** (`Check if KAN-4 conflicts with any project decisions` and `List active project decisions for KAN`).
+  - Click **Ask Rovo** in the top navigation bar, select **Decision Drift Radar Agent**, and ask: `Check if DEMO-1 conflicts with any project decisions` and `List active project decisions for DEMO`.
   - Close with why it helps software teams build with context and ship with confidence on Atlassian Forge (**Runs on Atlassian** eligible, zero external data egress).
