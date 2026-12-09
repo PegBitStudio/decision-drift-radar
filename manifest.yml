@@ -1,0 +1,112 @@
+modules:
+  jira:issuePanel:
+    - key: decision-drift-radar-issue-panel
+      resource: issue-panel-ui
+      resolver:
+        function: resolver
+      render: native
+      title: Decision Drift Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: decision-drift-radar-project-page
+      resource: project-page-ui
+      resolver:
+        function: resolver
+      render: native
+      title: Decision Drift Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: decision-drift-agent
+      name: Decision Drift Radar Agent
+      description: Helps software teams check Jira issues for drift against recorded project decisions and inspect supporting evidence.
+      prompt: >
+        You are the Decision Drift Radar assistant for Jira software teams.
+        Help users check whether a Jira issue may conflict with recorded project decisions,
+        list active project decisions, or record a new decision.
+        Always present matches with their evidence and remind users that a human should confirm,
+        dismiss, or supersede any flagged conflict. Never claim a similarity match is a proven contradiction.
+      conversationStarters:
+        - Check if KAN-1 conflicts with any project decisions
+        - List active project decisions for KAN
+        - Record a new project decision for KAN
+      actions:
+        - check-issue-drift
+        - list-project-decisions
+        - record-decision
+  action:
+    - key: check-issue-drift
+      name: Check issue for decision drift
+      function: check-drift-fn
+      actionVerb: GET
+      description: Checks a Jira issue key against recorded project decisions and returns evidence-backed matches and possible conflicts.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key to check (e.g., KAN-1)
+    - key: list-project-decisions
+      name: List project decisions
+      function: list-decisions-fn
+      actionVerb: GET
+      description: Lists recorded decisions for a Jira project.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira project key (e.g., KAN)
+    - key: record-decision
+      name: Record project decision
+      function: record-decision-fn
+      actionVerb: CREATE
+      description: Records a new project decision so future issues are checked against it.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira project key (e.g., KAN)
+        title:
+          title: Decision Title
+          type: string
+          required: true
+          description: Short title of the decision
+        statement:
+          title: Decision Statement
+          type: string
+          required: true
+          description: What was decided and why
+        labels:
+          title: Labels
+          type: string
+          required: false
+          description: Comma-separated labels (e.g., api, architecture)
+        sourceUrl:
+          title: Source URL
+          type: string
+          required: false
+          description: Optional https:// link to the ADR, Confluence page, or meeting notes
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: check-drift-fn
+      handler: index.checkIssueDrift
+    - key: list-decisions-fn
+      handler: index.listProjectDecisions
+    - key: record-decision-fn
+      handler: index.recordDecision
+resources:
+  - key: issue-panel-ui
+    path: src/frontend/issue-panel.jsx
+  - key: project-page-ui
+    path: src/frontend/project-page.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/7c00555b-78ae-45b0-9ab2-dc1f05496cd6
