@@ -11,6 +11,9 @@ Use this document to complete your Devpost form, generate your judge installatio
 - **Main Category:** Apps for Software Teams
 - **Bonus Category:** Best Agents – Rovo / Assignable agents
 - **Runs on Atlassian Eligible:** Yes (zero external egress; 100% Forge-hosted compute and storage).
+- **Source Code Repository:** https://github.com/PegBitStudio/decision-drift-radar
+- **Privacy Policy URL:** https://github.com/PegBitStudio/decision-drift-radar/blob/main/docs/privacy-policy.md
+- **Production Judge Installation Link:** https://developer.atlassian.com/console/install/7c00555b-78ae-45b0-9ab2-dc1f05496cd6?signature=AYABeMK8%2BeJNBuFwmDnkl51Of3EAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB1G7xQ6kndzzTQzL7w7Dn2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLu86I5c4FY5x1BXagIBEIA7dkPiEdpmiwRtQ4C5eMJVO6%2BcA2vFMMUPFP4NErlizHLrvkNytv1wng5bI8EnXEp7oJcmuQCjyrDmydkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGsGdetSOZ9pkgpwB0heb7DAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2F7Sc4PxZEzyXkalGAgEQgDtwC8cTUVEzEbjlu4qkc6dMrZhQ5ujBx6ZProvD9V4zKuGN37e2BIZBo%2BBcP4mnFZU59NbAlShwsjlwzwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASeYYqVohSyGTtB%2FAFkREIwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwnEJE%2FJ4JsOav5bnICARCAO%2F%2Ff4ERD4z0EnjqAhpQVgo5Vte44ryGQHeR7982hjgO2T1RApY0CYPEF%2FPNtvQuru2BOQGPpTuNR9j0qAgAAAAAMAAAQAAAAAAAAAAAAAAAAADgGlpHD9zOP3p3quPv70Fj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLRIKsivfYU%2FtdcDLrxpWHG7mhlw9s5ch2kWlP2LX%2FmpxKLLsRCVxvOVOGKRUcw236JCOZ3UV8IMAwheww5%2BYpmrvw%3D&product=jira
 
 ---
 
@@ -71,14 +74,11 @@ We built **Decision Drift Radar** to bring project decisions directly to the poi
 
 ## 4. Judge Installation & Testing Instructions (Paste into Devpost Testing Field)
 
-### Generate Your Installation Link First
-1. Open your Atlassian Developer Console distribution page:
-   https://developer.atlassian.com/console/myapps/7c00555b-78ae-45b0-9ab2-dc1f05496cd6/manage/distribution
-2. Click **Edit** / **Enable sharing**, select **Production**, and copy the generated **Installation Link**.
-3. Paste that link at the top of the instructions below on Devpost.
+> **Important:** If you run `forge deploy -e production` again later, remember to click **Generate new link** on https://developer.atlassian.com/console/myapps/7c00555b-78ae-45b0-9ab2-dc1f05496cd6/manage/distribution because Forge ties each signed link to the current production deployment timestamp.
 
-### Instructions Template for Judges
-1. **Install the app:** Open `[PASTE YOUR FORGE INSTALLATION LINK HERE]`, select your **Jira Cloud** test site, and grant the requested read/storage scopes (`read:jira-work`, `read:jira-user`, `storage:app`).
+### Ready-to-Paste Instructions for Judges
+1. **Install the app:** Open the Production installation link below, select your **Jira Cloud** test site, and grant the requested read/storage scopes (`read:jira-work`, `read:jira-user`, `storage:app`):
+   https://developer.atlassian.com/console/install/7c00555b-78ae-45b0-9ab2-dc1f05496cd6?signature=AYABeMK8%2BeJNBuFwmDnkl51Of3EAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB1G7xQ6kndzzTQzL7w7Dn2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLu86I5c4FY5x1BXagIBEIA7dkPiEdpmiwRtQ4C5eMJVO6%2BcA2vFMMUPFP4NErlizHLrvkNytv1wng5bI8EnXEp7oJcmuQCjyrDmydkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGsGdetSOZ9pkgpwB0heb7DAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2F7Sc4PxZEzyXkalGAgEQgDtwC8cTUVEzEbjlu4qkc6dMrZhQ5ujBx6ZProvD9V4zKuGN37e2BIZBo%2BBcP4mnFZU59NbAlShwsjlwzwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASeYYqVohSyGTtB%2FAFkREIwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwnEJE%2FJ4JsOav5bnICARCAO%2F%2Ff4ERD4z0EnjqAhpQVgo5Vte44ryGQHeR7982hjgO2T1RApY0CYPEF%2FPNtvQuru2BOQGPpTuNR9j0qAgAAAAAMAAAQAAAAAAAAAAAAAAAAADgGlpHD9zOP3p3quPv70Fj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLRIKsivfYU%2FtdcDLrxpWHG7mhlw9s5ch2kWlP2LX%2FmpxKLLsRCVxvOVOGKRUcw236JCOZ3UV8IMAwheww5%2BYpmrvw%3D&product=jira
 2. **Seed sample decisions in 1 click:**
    - Open any Jira software project and click **Decision Drift Radar** in the project header/navigation (or open any Jira issue and click the **Decision Drift Radar** panel button).
    - Click **Load sample decisions** to add 3 realistic architecture decisions to that project.

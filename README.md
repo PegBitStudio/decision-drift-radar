@@ -2,6 +2,11 @@
 
 An Atlassian Forge app for **Codegeist 2026** (**Apps for Software Teams** + **Best Agents – Rovo**) that helps Jira software teams catch active work drifting from recorded project decisions—with inspectable evidence, a human review trail, and a Rovo Agent.
 
+## Quick Install (Codegeist 2026 Judges)
+
+- **Install Decision Drift Radar on Jira Cloud:** [Install via Atlassian Developer Console](https://developer.atlassian.com/console/install/7c00555b-78ae-45b0-9ab2-dc1f05496cd6?signature=AYABeMK8%2BeJNBuFwmDnkl51Of3EAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB1G7xQ6kndzzTQzL7w7Dn2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLu86I5c4FY5x1BXagIBEIA7dkPiEdpmiwRtQ4C5eMJVO6%2BcA2vFMMUPFP4NErlizHLrvkNytv1wng5bI8EnXEp7oJcmuQCjyrDmydkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGsGdetSOZ9pkgpwB0heb7DAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2F7Sc4PxZEzyXkalGAgEQgDtwC8cTUVEzEbjlu4qkc6dMrZhQ5ujBx6ZProvD9V4zKuGN37e2BIZBo%2BBcP4mnFZU59NbAlShwsjlwzwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASeYYqVohSyGTtB%2FAFkREIwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwnEJE%2FJ4JsOav5bnICARCAO%2F%2Ff4ERD4z0EnjqAhpQVgo5Vte44ryGQHeR7982hjgO2T1RApY0CYPEF%2FPNtvQuru2BOQGPpTuNR9j0qAgAAAAAMAAAQAAAAAAAAAAAAAAAAADgGlpHD9zOP3p3quPv70Fj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLRIKsivfYU%2FtdcDLrxpWHG7mhlw9s5ch2kWlP2LX%2FmpxKLLsRCVxvOVOGKRUcw236JCOZ3UV8IMAwheww5%2BYpmrvw%3D&product=jira)
+- **Privacy Policy:** [docs/privacy-policy.md](docs/privacy-policy.md)
+
 ## Architecture & Modules
 
 - **Jira Issue Panel (`jira:issuePanel` — [issue-panel.jsx](src/frontend/issue-panel.jsx)):** Evaluates the active Jira issue (summary, ADF description, labels, components, and parent Epic summary) against project decisions, surfacing **Possible conflicts** and **Relevant decisions** with matched evidence and review controls (`Confirm conflict`, `Dismiss`, `Supersede decision`, plus reviewer notes).

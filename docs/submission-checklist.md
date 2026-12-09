@@ -9,7 +9,7 @@
 ## App access
 
 - [x] Deploy the Forge app to the appropriate environment (`development` and `production` deployed; **Runs on Atlassian** eligible).
-- [ ] Create the judge installation link at https://developer.atlassian.com/console/myapps/7c00555b-78ae-45b0-9ab2-dc1f05496cd6/manage/distribution
+- [x] Create the judge installation link at https://developer.atlassian.com/console/myapps/7c00555b-78ae-45b0-9ab2-dc1f05496cd6/manage/distribution (saved in [devpost-submission.md](devpost-submission.md)).
 - [ ] Test the link with an account that has not configured the app, if available.
 - [x] Provide concise installation and test instructions (prepared in [devpost-submission.md](devpost-submission.md)).
 - [x] State any Jira project permissions required to see/use the panel (`Browse Projects` to view and review matches; `Administer Projects` (or Jira admin) to add, edit, archive, or supersede decisions; scopes `read:jira-work`, `read:jira-user`, `storage:app`).
