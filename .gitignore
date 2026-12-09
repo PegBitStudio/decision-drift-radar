@@ -2,3 +2,8 @@ node_modules/
 .DS_Store
 *.log
 .env
+video/*.mp4
+video/*.webm
+video/*.mp3
+video/*.wav
+video/frames/
