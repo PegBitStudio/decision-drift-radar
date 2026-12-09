@@ -37,11 +37,11 @@ We built **Decision Drift Radar** to bring project decisions directly to the poi
    - Automatically compares the active Jira issue (summary, ADF description, labels, components, and parent Epic summary) against recorded project decisions.
    - Distinguishes between **Possible conflicts** (opposing directives on shared topics or competing architecture choices) and **Relevant decisions** (helpful context that aligns with the ticket).
    - Displays **inspectable evidence**—exact matched labels, matched terms, and opposing-direction signals—plus a one-click source link.
-   - Enables **human-in-the-loop review**: teammates can **Confirm conflict**, **Dismiss** false positives, or **Supersede decision** with an optional reviewer note and timestamped audit trail.
-   - Includes a one-click **Load sample decisions** action so new teams (and hackathon judges) can test the workflow immediately.
+   - Enables **human-in-the-loop review**: teammates can **Confirm conflict** or **Dismiss** false positives, and project admins can **Supersede for whole project**, each with an optional reviewer note and timestamped audit trail.
+   - Includes a one-click **Load sample decisions** action (project admins) so new teams (and hackathon judges) can test the workflow immediately.
 
 2. **Project Command Center (`jira:projectPage`):**
-   - **Drift Radar tab:** Scans active (non-Done) issues in the project via JQL against active decisions, ranking unreviewed and confirmed conflicts at the top with direct issue links and review statuses.
+   - **Drift Radar tab:** Scans up to the 100 most recently updated active (non-Done) issues in the project via JQL against active decisions, ranking unreviewed and confirmed conflicts at the top with direct issue links and review statuses.
    - **Decision Log tab:** Full lifecycle management to record, edit, supersede, restore, or archive project decisions.
 
 3. **Conversational Drift Checks (`rovo:agent` + Forge `action`s):**
@@ -51,7 +51,7 @@ We built **Decision Drift Radar** to bring project decisions directly to the poi
 - **Platform & Runtime:** Built natively on **Atlassian Forge** (`nodejs22.x`) using `@forge/react` (UI Kit), `@forge/bridge`, `@forge/resolver`, and `@forge/api`.
 - **Zero External Dependencies (Runs on Atlassian):** All persistence uses project-scoped **Forge Storage** (`storage:app`), and all Jira reads execute as the current user (`api.asUser().requestJira`) with least-privilege read scopes (`read:jira-work`, `read:jira-user`), respecting Jira's permission model. Anyone who can browse a project can see decisions and confirm or dismiss matches; only project admins can add, edit, archive, or supersede decisions, and the Rovo agent only acts on projects the user can see.
 - **Clause-Scoped Deterministic Matching Engine:** Rather than passing issue text to an opaque black-box scorer—or falsely flagging every ticket that shares a keyword—we built a pure-function matching engine (`src/matching/engine.js`) that parses Jira ADF documents, normalizes tokens, checks clause-level directive polarity (`exclude`/`avoid` vs `implement`/`add` on shared topic nouns), and detects competing technology pairs (`REST` vs `GraphQL`, `Postgres` vs `MongoDB`, `polling` vs `webhooks`).
-- **Automated Verification:** Covered by 23 automated unit, security, and static UI Kit verification tests using Node's built-in test runner (`npm test`), plus live end-to-end verification in Jira Cloud.
+- **Automated Verification:** Covered by 34 automated unit, security, permission, storage, and static UI Kit verification tests using Node's built-in test runner (`npm test`), plus live end-to-end verification in Jira Cloud.
 
 ### Challenges we ran into
 - **Restraint against false positives:** Early whole-document polarity matching could falsely flag an aligned ticket (like *"Add index on Postgres billing table"*) if a decision contained a restrictive word in a separate clause (*"Keep Postgres for billing; avoid introducing MongoDB"*). Splitting text into clauses and requiring shared non-cue topic terms between opposing clauses eliminated those false positives.
@@ -81,7 +81,7 @@ We built **Decision Drift Radar** to bring project decisions directly to the poi
    https://developer.atlassian.com/console/install/7c00555b-78ae-45b0-9ab2-dc1f05496cd6?signature=AYABeMK8%2BeJNBuFwmDnkl51Of3EAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB1G7xQ6kndzzTQzL7w7Dn2QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLu86I5c4FY5x1BXagIBEIA7dkPiEdpmiwRtQ4C5eMJVO6%2BcA2vFMMUPFP4NErlizHLrvkNytv1wng5bI8EnXEp7oJcmuQCjyrDmydkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGsGdetSOZ9pkgpwB0heb7DAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2F7Sc4PxZEzyXkalGAgEQgDtwC8cTUVEzEbjlu4qkc6dMrZhQ5ujBx6ZProvD9V4zKuGN37e2BIZBo%2BBcP4mnFZU59NbAlShwsjlwzwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASeYYqVohSyGTtB%2FAFkREIwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwnEJE%2FJ4JsOav5bnICARCAO%2F%2Ff4ERD4z0EnjqAhpQVgo5Vte44ryGQHeR7982hjgO2T1RApY0CYPEF%2FPNtvQuru2BOQGPpTuNR9j0qAgAAAAAMAAAQAAAAAAAAAAAAAAAAADgGlpHD9zOP3p3quPv70Fj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLRIKsivfYU%2FtdcDLrxpWHG7mhlw9s5ch2kWlP2LX%2FmpxKLLsRCVxvOVOGKRUcw236JCOZ3UV8IMAwheww5%2BYpmrvw%3D&product=jira
 2. **Seed sample decisions in 1 click:**
    - Open any Jira software project and click **Decision Drift Radar** in the project header/navigation (or open any Jira issue and click the **Decision Drift Radar** panel button).
-   - Click **Load sample decisions** to add 3 realistic architecture decisions to that project.
+   - Click **Load sample decisions** to add 3 realistic architecture decisions to that project. (Adding or changing decisions needs project admin rights; the site admin who installs the app has them.)
 3. **Test a Possible Conflict + Human Review:**
    - Create or open a Jira issue in that project with Summary: `Implement public GraphQL endpoint for v1` and Label: `api`.
    - Open **Decision Drift Radar** on the issue → observe `Possible conflict` with matched labels, terms, and opposing-direction evidence.
